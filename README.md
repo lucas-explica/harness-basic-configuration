@@ -1,4 +1,4 @@
-# Engineering Harness v2.1
+# Engineering Harness v2.2
 Generic, small, adaptive engineering toolkit. No domain or language assumptions, no mandatory plugins, no hooks, no network in the installer.
 
 ## Start
@@ -15,6 +15,7 @@ Open Claude Code in the target project, run `/eh-setup persist; learning enabled
 The installer preflights conflicts, refuses differing existing files and uses exclusive publication of complete files. It does not overwrite, change settings, or delete user files. If a filesystem does not support hard links or installation is interrupted, use copy-only mode or retry the same command; complete files are preserved. Do not run concurrent installations. Finalize requires an owned unchanged temporary skill, its receipt, and a nonempty structurally valid project profile. It removes only those owned setup files, never the toolkit itself. Changed or pre-existing setup files are left for manual review. The profile validity check is structural, not a proof of correctness. Setup can be repeated in another project. To refresh an existing profile use `/eh-learn` with permission, not a new setup.
 
 ## Everyday workflow
+Use [short prompts](PROMPTS.md) once the runtime or quickstart is loaded. Standalone variants retain the full base policy for fresh sessions. Original prompt paths remain compatible.
 `/eh-investigate [bug]` → `/eh-test [scenario]` → `/eh-fix [cause]` → `/eh-review` → `/eh-deliver`. For small work: `/eh-solve [task]`. For new features: `/eh-plan` → `/eh-implement`. Resume with `/eh-learn resume`.
 
 ## Learning and efficiency
