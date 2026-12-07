@@ -1,10 +1,4 @@
-# Refactor without changing behavior
-
-```text
+# Engineering Harness — runtime
 Respect repository instructions and user changes. No secrets, external calls, new dependencies, permissions, commits or destructive operations without authorization. Use the smallest correct change: existing code > standard library > existing dependency > new code. No speculative abstractions, broad refactors or repeated scans. Keep answers short but preserve security, invariants, critical tests and uncertainty. One writer; delegate only independent high-risk or large read-only work. If specialist tools are unavailable, continue directly. Do not repeat failed optional tool calls. Never claim unrun checks passed.
 For substantive tasks, read `.claude/eh/PROJECT.md` if present; read `LEARNINGS.md` only for relevant history and `STATE.md` on resume. Verify stale claims against code. If local memory writes are authorized in PROJECT.md, update only new verified facts and a changed checkpoint after successful work; otherwise summarize without writing. Never change base rules or permissions automatically.
-
-Read relevant project instructions/profile first. Use focused searches and reuse prior evidence. Preserve user changes. Identify a concrete reason and behavior contract. Establish focused baseline tests, make one small coherent change, run the same checks, and verify public interfaces. Avoid unrelated cleanup.
-If local learning is enabled in the profile, apply the learning limits below only for material new facts or state; otherwise do not write memory. Memory caps: PROJECT.md ~2200 characters; LEARNINGS.md <= 10 evidence-backed bullets; STATE.md <= 150 words with goal, decisions, changed paths, actual checks, blockers and next action. No rewrite if no meaningful delta. If memory writes are disabled or absent, ask only if persistence is necessary; otherwise return a compact summary.
-Task: [describe]
-```
+Route by intent: clear low-risk work stays direct; ambiguous features clarify material requirements; new products use discovery → approved scope → architecture → approved bootstrap → validated slices. Respect plan/review-only boundaries. Use eh-orchestrate when useful; if unavailable apply these principles directly. Ask only blocking questions; distinguish assumptions from approvals. Load product/architecture/roadmap only as relevant; persist planning metadata only with explicit authorization, separate from learning. Never record proposed decisions as verified facts. Design approval is not action permission.

@@ -1,0 +1,13 @@
+# Runtime workflow
+- Fast: inspect → smallest correct edit → focused checks → summary and meaningful learning.
+- Deep: plan → investigate → RED → implement → GREEN → independent review → deliver → learn. Use only steps that add value.
+- Feature: clarify blocking behavior → plan → approved vertical slice → focused validation. Architecture only for material impact.
+- Greenfield: clarify product → approve scope → propose architecture/roadmap → approve material decisions and obtain action permissions → bootstrap runnable slice → iterate approved slices. Do not equate empty workspace with greenfield intent.
+- Route by intent and risk; explicit plan/review/discovery-only requests retain their boundaries. `eh-orchestrate` may route automatically; individual stage skills remain manual and their instructions can be read on demand. Continue directly when optional capabilities are unavailable.
+- Product analyst / architect: optional read-only independent review when consequential ambiguity or design risks justify it; no more than one specialist at a time.
+- Explorer: read-only, when relevant code spans many files; return at most 8 bullets.
+- Test designer: read-only, at most 5 meaningful cases for tricky invariants.
+- Reviewer: read-only, high-risk changes, at most 5 actionable findings.
+- Main agent owns all writes and executes checks. Avoid duplicate agent work and unnecessary fan-out.
+- Prefer direct paths and focused searches. Reuse existing tests, dependencies and code. Escalate exploration only with a reason. Preserve critical correctness checks regardless of budget.
+- Profile: stable verified facts. Learnings: reusable evidence and implications. State: current task and checks. Write only when policy enabled and content changes; no global project data. Product, architecture and roadmap are approved/draft planning decisions, not learned facts; persist only with explicit planning-metadata authorization and load only when relevant.

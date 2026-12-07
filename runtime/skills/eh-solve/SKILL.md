@@ -1,13 +1,103 @@
+
 ---
 name: eh-solve
-description: Resolve a scoped task end to end
+description: Execute a task using an adaptive engineering loop
 disable-model-invocation: true
 ---
 
-Read `.claude/rules/eh-runtime.md` if available and not already loaded.
-Read relevant project instructions/profile first. Use focused searches and reuse prior evidence. Preserve user changes. Classify risk: simple = direct inspect, edit, check; complex = plan and investigate first; high-risk = add regression and independent review if available. Stop at critical ambiguity or unauthorized side effect. One writer. Reuse verified evidence. End with actual checks, remaining risk and incremental learning per policy.
-If local learning is enabled in the profile, apply the learning limits below only for material new facts or state; otherwise do not write memory. Memory caps: PROJECT.md ~2200 characters; LEARNINGS.md <= 10 evidence-backed bullets; STATE.md <= 150 words with goal, decisions, changed paths, actual checks, blockers and next action. No rewrite if no meaningful delta. If memory writes are disabled or absent, ask only if persistence is necessary; otherwise return a compact summary.
+# Adaptive Engineering Loop
 
-If needed, use eh-explorer for large discovery, eh-test-designer for tricky invariants or eh-reviewer for high-risk review; at most one at a time. If unavailable, proceed directly.
+Follow repository instructions and harness runtime rules.
+Reuse the project profile, relevant learning and existing evidence.
+
+## Execution modes
+
+- fast: minimal investigation, change and focused validation.
+- auto: select workflow according to intent and risk (default).
+- deep: investigate, plan, regression tests and independent review.
+
+Mode never overrides safety or correctness requirements.
+
+## Route by intent
+
+- Explain: explore → explain.
+- Investigate: reproduce → evidence → report.
+- Diagnose: isolate failure → evidence → report.
+- Test: inspect → create tests → validate.
+- Bug: reproduce → regression → fix → validate.
+- Feature: acceptance criteria → implement → validate.
+- Refactor: baseline → refactor → regression.
+- Performance: measure → optimize → measure.
+- Review: inspect diff → report findings.
+
+Respect scope. Read-only requests remain read-only.
+
+## Execution loop
+
+1. Identify objective, scope, acceptance criteria and risk.
+2. Select only the necessary workflow stages.
+3. Execute the next smallest useful action.
+4. Validate the result against acceptance criteria.
+5. If validation fails, identify the cause and adjust.
+6. Repeat only while making measurable progress.
+7. Review material risks and consolidate verified learning.
+8. Report the outcome.
+
+Do not stop after planning when implementation was requested.
+Do not request confirmation for routine in-scope decisions.
+
+## Stop conditions
+
+Stop when:
+- Acceptance criteria are satisfied.
+- A material ambiguity requires a decision.
+- Required permissions or dependencies are unavailable.
+- No meaningful progress is possible.
+- Three unsuccessful correction attempts for the same issue.
+
+Never repeat a failed action without new evidence or change.
+Never weaken tests to achieve a passing result.
+Distinguish pre-existing failures from regressions.
+
+## Delegation
+
+Use specialists only when they add value:
+
+- eh-explorer: large or unfamiliar code paths.
+- eh-test-designer: complex invariants and edge cases.
+- eh-reviewer: independent review of high-risk changes.
+
+One specialist at a time. One code writer.
+If specialists are unavailable, proceed directly.
+
+## Efficiency
+
+Reuse > standard library > existing dependency > new code.
+Avoid broad scans, repeated reads, premature abstractions,
+unrelated changes and verbose intermediate output.
+
+Do not sacrifice correctness, security or critical tests
+for token savings.
+
+## Learning
+
+Follow the project's learning policy.
+
+Retain only new verified facts and meaningful decisions.
+Deduplicate and remove stale knowledge.
+
+- PROJECT.md: approximately 2200 characters.
+- LEARNINGS.md: at most 10 evidence-backed entries.
+- STATE.md: at most 150 words.
+
+Persist only when authorized and compatible with task scope.
+For read-only tasks, report learning without editing files.
+
+## Output
+
+- Outcome: completed, partial or blocked.
+- Changes or findings.
+- Actual validation results.
+- Remaining risks and next action.
 
 Task: $ARGUMENTS
